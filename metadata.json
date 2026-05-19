@@ -1,0 +1,6 @@
+{
+  "name": "Looped Portfolio",
+  "description": "A high-end animated portfolio inspired by Looped Framer theme and PunjChai T, featuring custom 3D animations and smooth transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

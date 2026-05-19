@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette */
+  --color-brand-green: #04423f;
+  --color-brand-mustard: #f5c542;
+  --color-brand-lime: #9ce069;
+  --color-brand-light: #f5f4ee;
+  --color-nav-white: #f7f6f9;
+  --color-pure-white: #ffffff;
+  --color-dark-text: #044340;
+
+  /* Custom Typography */
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* Animation Configurations */
+  --animate-infinite-scroll: infinite-scroll 30s linear infinite;
+
+  @keyframes infinite-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-33.33%);
+    }
+  }
+}
+
+/* Base style resets */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-brand-green);
+  color: var(--color-pure-white);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom utility class optimized for v4 components */
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content;
+}
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-brand-green);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brand-mustard);
+    border-radius: 10px;
+  }
+}
