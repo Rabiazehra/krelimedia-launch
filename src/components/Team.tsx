@@ -1,26 +1,35 @@
 import { motion } from "motion/react";
-import { Twitter, Linkedin, Instagram } from "lucide-react";
+import { Twitter, Linkedin } from "lucide-react";
 
+// 1. Updated the TEAM array to include social links
 const TEAM = [
   {
     name: "Atta Ul Mustafa",
     role: "CEO",
-    image: "./atta.png" 
+    image: "/atta.png",
+    linkedin: "Atta Ul Mustafa Linkdin : www.linkedin.com/in/mustafa-alqadri-9b22122b3",
+    twitter: "Twitter: https://x.com/krelimedia"
   },
   {
     name: "Rabia Zehra",
     role: "Managing Director",
-    image: "./avatar.png"
+    image: "/avatar.png",
+    linkedin: "https://www.linkedin.com/in/rabiazehra",
+    twitter: "Twitter: https://x.com/krelimedia"
   },
   {
     name: "Abdul Moiz",
     role: "Marketing Head",
-    image: "./moiz.jpeg"
+    image: "/moiz.jpeg",
+    linkedin: "https://www.linkedin.com/in/abdul-moiz-sajjad-3a54b43a2/",
+    twitter: "Twitter: https://x.com/krelimedia"
   },
   {
     name: "Muntazier Ali Shan",
     role: "Creative Head",
-    image: "./Ali.jpeg"
+    image: "/Ali.jpeg",
+    linkedin: "https://linkedin.com/in/muntazir-ali-shan-519772252",
+    twitter: "Twitter: https://x.com/krelimedia"
   }
 ];
 
@@ -39,11 +48,6 @@ export default function Team() {
           <h2 className="text-5xl md:text-8xl font-bebas tracking-tighter text-pure-white leading-[0.85]">
             Visionaries behind <br /> <span className="text-brand-lime">the legacy.</span>
           </h2>
-        </div>
-        <div className="hidden md:block">
-           <button className="h-16 px-10 border border-pure-white/10 text-pure-white rounded-[2rem] font-bold text-lg hover:bg-pure-white/5 transition-all">
-             View All Talent
-           </button>
         </div>
       </div>
 
@@ -65,12 +69,13 @@ export default function Team() {
                 referrerPolicy="no-referrer"
               />
               
+              {/* 2. Responsive social links mapping */}
               <div className="absolute inset-0 bg-gradient-to-t from-brand-green/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
                 <div className="flex gap-4">
-                  <a href="#" className="w-10 h-10 rounded-full bg-brand-mustard text-brand-green flex items-center justify-center hover:scale-110 transition-transform">
+                  <a href={member.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-brand-mustard text-brand-green flex items-center justify-center hover:scale-110 transition-transform">
                     <Linkedin size={18} />
                   </a>
-                  <a href="#" className="w-10 h-10 rounded-full bg-brand-lime text-brand-green flex items-center justify-center hover:scale-110 transition-transform">
+                  <a href={member.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-brand-lime text-brand-green flex items-center justify-center hover:scale-110 transition-transform">
                     <Twitter size={18} />
                   </a>
                 </div>

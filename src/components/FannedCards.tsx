@@ -1,74 +1,87 @@
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+"use client";
 
-const CARDS_DATA = [
-  { id: 1, rotate: -15, x: -160, z: 0 },
-  { id: 2, rotate: 0, x: 0, z: 10 },
-  { id: 3, rotate: 15, x: 160, z: 0 },
+import { motion } from "framer-motion";
+import { Heart, MessageCircle, Send, Bookmark } from "lucide-react";
+
+const posts = [
+    {
+        id: 1,
+        name: "Son Heung-min",
+        handle: "@son_hm",
+        location: "Busan, South-Korea",
+        avatar: "https://i.pravatar.cc/150?u=1",
+        image: "https://images.unsplash.com/photo-1544568100-847a948585b9",
+    },
+    {
+        id: 2,
+        name: "Lucas Vázquez",
+        handle: "@lucasv",
+        location: "Ghent, Belgium",
+        avatar: "https://i.pravatar.cc/150?u=2",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+    },
+    {
+        id: 3,
+        name: "Kazuyoshi Miura",
+        handle: "@kazu_m",
+        location: "Tokyo, Japan",
+        avatar: "https://i.pravatar.cc/150?u=3",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+    },
 ];
 
-export default function FannedCards() {
-  const [isMobile, setIsMobile] = useState(false);
+export default function FeatureCards() {
+    return (
+        // REMOVED overflow-hidden so the absolute positioned cards don't get clipped
+        <div className="relative min-h-[900px] lg:h-[750px] w-full flex items-center justify-center py-16 bg-[#04423f]">
+            
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_#0f4c42_0%,_transparent_70%)] pointer-events-none" />
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+            <div className="relative w-full max-w-6xl flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-0 px-4">
+                {posts.map((post, i) => (
+                    <motion.div
+                        key={post.id}
+                        className="w-full sm:w-[320px] bg-white rounded-2xl p-4 shadow-[0_20px_40px_rgba(0,0,0,0.3)] flex flex-col border border-white/10 lg:absolute"
+                        initial={{ rotate: 0, x: 0, y: 100, opacity: 0 }}
+                        whileInView={{
+                            rotate: typeof window !== "undefined" && window.innerWidth >= 1024 ? (i - 1) * 8 : 0,
+                            // Reduced offset to 340 (from 380) to prevent clipping on wider screens
+                            x: typeof window !== "undefined" && window.innerWidth >= 1024 ? (i - 1) * 340 : 0,
+                            y: typeof window !== "undefined" && window.innerWidth >= 1024 ? (i === 1 ? -40 : 40) : 0,
+                            opacity: 1
+                        }}
+                        viewport={{ once: true, margin: "-100px" }}
+                        transition={{
+                            type: "spring",
+                            stiffness: 70,
+                            damping: 22,
+                            delay: i * 0.15
+                        }}
+                        style={{ zIndex: i === 1 ? 20 : 10 }}
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <img src={post.avatar} alt={post.name} className="w-10 h-10 rounded-full object-cover" />
+                            <div className="flex flex-col">
+                                <span className="text-sm font-bold text-black">{post.name}</span>
+                                <span className="text-[10px] text-gray-500">{post.location}</span>
+                            </div>
+                        </div>
 
-  return (
-    <div className="relative w-full h-[350px] md:h-[500px] mt-16 md:mt-24 flex items-center justify-center">
-      <div className="relative w-[200px] h-[280px] md:w-[300px] md:h-[400px]">
-        {CARDS_DATA.map((card, i) => (
-          <motion.div
-            key={card.id}
-            initial={{ opacity: 0, scale: 0.5, rotate: 0, x: 0 }}
-            animate={{ 
-              opacity: 1, 
-              scale: 1, 
-              rotate: card.rotate,
-              x: isMobile ? card.x * 0.4 : card.x,
-              transition: { delay: 2.5 + (i * 0.2), duration: 1.2, ease: [0.215, 0.61, 0.355, 1] }
-            }}
-            whileHover={{ 
-              y: -40, 
-              scale: 1.05,
-              zIndex: 50,
-              transition: { duration: 0.4 }
-            }}
-            className="absolute inset-0 bg-white rounded-2xl md:rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.2)] md:shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden border-4 md:border-8 border-white group cursor-pointer"
-            style={{ zIndex: card.z }}
-          >
-            <div className="w-full h-full relative">
-               <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-zinc-200 overflow-hidden">
-                     <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${card.id}`} alt="User" />
-                  </div>
-                  <div className="text-[10px] space-y-0.5">
-                     <p className="font-bold text-black leading-none uppercase">Social Influence</p>
-                     <p className="text-black/40 leading-none">@krelimedia</p>
-                  </div>
-               </div>
+                        <div className="w-full aspect-square bg-gray-100 rounded-xl overflow-hidden mb-4">
+                            <img src={post.image} alt="Post content" className="w-full h-full object-cover" />
+                        </div>
 
-               <img 
-                  src="https://ais-pre-seddrxiu3vnq5v32osjtv5-788592646129.asia-east1.run.app/api/attachments/input_file_2.png" 
-                  alt="Post" 
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                  referrerPolicy="no-referrer"
-               />
-               
-               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div className="flex gap-2">
-                     <div className="w-2 h-2 rounded-full bg-red-500" />
-                     <div className="w-2 h-2 rounded-full bg-zinc-300" />
-                  </div>
-                  <div className="text-[10px] font-bold text-black/40">INTERACT</div>
-               </div>
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4 text-black">
+                                <Heart className="w-6 h-6 hover:text-red-500 cursor-pointer transition-colors" />
+                                <MessageCircle className="w-6 h-6 hover:text-gray-600 cursor-pointer transition-colors" />
+                                <Send className="w-6 h-6 hover:text-gray-600 cursor-pointer transition-colors" />
+                            </div>
+                            <Bookmark className="w-6 h-6 text-black cursor-pointer" />
+                        </div>
+                    </motion.div>
+                ))}
             </div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
+        </div>
+    );
 }
